@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trading">
+<meta name="theme-color" content="#0B0E12">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC5ElEQVR4nO3dPW4TURhA0QSlC4pEKhDbQMBmoKWhYiFUNLSwGUBsA7EBelOkMUOuFcc/85w5p7OckZ7kq28yfpnJ+ZPrp2dwm4vV2WruNTCoR3MvgHGJgyQOkjhI4iBduFihmBwkcZDEQfINKcnkIImDJA6SOEjiIImDJA6SOEjiIF2sVr4h5XYmB0kcJHGQxEESB0kcJHGQxEESB8nfkJJMDpI4SG6HJJkcJHGQxEG6mHsBS/Try8v1l8/f/phrJZuZHCRxkHxDOr9hPwKTgyQOkjhI4iCJg2TjbQCjfgQmB0kcpPPLq+u51/Dw/f76+u4//OzNt8OtZCviOKytslg3QiJOKyRxHNC9x8aOx+6LOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIHmyzz9efP+0/vLnq/dzrWQEJgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdp6buyk23Yze8ubZN2uXFszmLDIctJxGmFtNA47jE29nLsaVloHNyFOEjiIImDJI4D2uUR1R5vzdCW+yXYcdwMgBP9rwniOIbJ5z1pZZwaJpxWSOIgiYMkDpI4SOIgncyl7J8P79ZfPv74ea6VLIfJQRIHSRwkcZDEQRIH6WQuZR+SYbdhJ0wOkjhI4iCJgyQOkjhI417KTrZhN79rk/YQRoxjcxYbDpHIfjmtkIaL4x5jYy/H8r/h4jiOXR7d5LFPMOQvpMdxMwC2eobTcmbGjeXGcWPyeS/82ZITTiskcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRykpe/KTix8G3bC5CCJgyQOkjhI4iCJgyQOkjhIw8Wxy83QbqTer+HiYBznl1fXc6/hdlvdFW1mHMK4cUx4WsvxOa2QxEESB0kcJHGQxEESB0kcJHGQxEESB+lk9lY4PpODJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIP0FEPVhURbmTPoAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC5ElEQVR4nO3dPW4TURhA0QSlC4pEKhDbQMBmoKWhYiFUNLSwGUBsA7EBelOkMUOuFcc/85w5p7OckZ7kq28yfpnJ+ZPrp2dwm4vV2WruNTCoR3MvgHGJgyQOkjhI4iBduFihmBwkcZDEQfINKcnkIImDJA6SOEjiIImDJA6SOEjiIF2sVr4h5XYmB0kcJHGQxEESB0kcJHGQxEESB8nfkJJMDpI4SG6HJJkcJHGQxEG6mHsBS/Try8v1l8/f/phrJZuZHCRxkHxDOr9hPwKTgyQOkjhI4iCJg2TjbQCjfgQmB0kcpPPLq+u51/Dw/f76+u4//OzNt8OtZCviOKytslg3QiJOKyRxHNC9x8aOx+6LOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIHmyzz9efP+0/vLnq/dzrWQEJgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdp6buyk23Yze8ubZN2uXFszmLDIctJxGmFtNA47jE29nLsaVloHNyFOEjiIImDJI4D2uUR1R5vzdCW+yXYcdwMgBP9rwniOIbJ5z1pZZwaJpxWSOIgiYMkDpI4SOIgncyl7J8P79ZfPv74ea6VLIfJQRIHSRwkcZDEQRIH6WQuZR+SYbdhJ0wOkjhI4iCJgyQOkjhI417KTrZhN79rk/YQRoxjcxYbDpHIfjmtkIaL4x5jYy/H8r/h4jiOXR7d5LFPMOQvpMdxMwC2eobTcmbGjeXGcWPyeS/82ZITTiskcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRykpe/KTix8G3bC5CCJgyQOkjhI4iCJgyQOkjhIw8Wxy83QbqTer+HiYBznl1fXc6/hdlvdFW1mHMK4cUx4WsvxOa2QxEESB0kcJHGQxEESB0kcJHGQxEESB+lk9lY4PpODJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIP0FEPVhURbmTPoAAAAASUVORK5CYII=">
+<title>Day Trading — Terminal Vodič</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0B0E12;
+    --surface:#161C24;
+    --surface-2:#1F2730;
+    --line:#2B3540;
+    --line-soft:#202831;
+    --text:#FCFBF8;
+    --muted:#C7CFDA;
+    --bull:#3FD7A6;
+    --bear:#FF8079;
+    --gold:#F2B14A;
+    --gold-soft:rgba(242,177,74,.14);
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;background:#0B0E12 !important;}
+  body{
+    background:#0B0E12 !important;
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:80px;
+    min-height:100vh;
+  }
+  ::selection{background:var(--gold);color:#0D1014}
+
+  /* ---- header / ticker ---- */
+  .hero{
+    border-bottom:1px solid var(--line);
+    padding:calc(54px + env(safe-area-inset-top)) 20px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .tape{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.04em;
+    color:var(--muted);
+    white-space:nowrap;
+    overflow:hidden;
+    display:flex;
+    gap:26px;
+    margin-bottom:30px;
+    opacity:.7;
+  }
+  .tape .up{color:var(--bull)}
+  .tape .down{color:var(--bear)}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:16px;
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(34px,9vw,58px);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  h1 .thin{color:var(--muted);font-weight:400}
+  .hero p{
+    color:var(--muted);
+    max-width:620px;
+    font-size:15px;
+  }
+  .hero p strong{color:var(--text);font-weight:600}
+
+  /* ---- nav ---- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,16,20,.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  .nav-inner{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;min-width:max-content}
+  nav a{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+    text-decoration:none;
+    padding:7px 13px;
+    border-radius:7px;
+    white-space:nowrap;
+    transition:.18s;
+    letter-spacing:.02em;
+  }
+  nav a:hover{color:var(--text);background:var(--surface-2)}
+  nav a.active{color:#0D1014;background:var(--gold);font-weight:500}
+
+  /* ---- layout ---- */
+  main{max-width:760px;margin:0 auto;padding:0 20px}
+  section{padding:46px 0 8px;border-bottom:1px solid var(--line-soft)}
+  section:last-child{border-bottom:none}
+  .sec-num{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--gold);
+    letter-spacing:.1em;
+    display:block;
+    margin-bottom:10px;
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(24px,6vw,33px);
+    letter-spacing:-.015em;
+    line-height:1.12;
+    margin-bottom:16px;
+  }
+  h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:18px;
+    margin:30px 0 10px;
+    letter-spacing:-.01em;
+  }
+  p{margin-bottom:14px;font-size:15px}
+  .lead{color:var(--muted);font-size:15px}
+  strong{color:var(--text);font-weight:600}
+  em{color:var(--gold);font-style:normal;font-weight:500}
+  code{
+    font-family:var(--mono);
+    font-size:.85em;
+    background:var(--surface-2);
+    padding:2px 6px;
+    border-radius:4px;
+    color:var(--gold);
+  }
+  ul{margin:0 0 16px;padding-left:0;list-style:none}
+  li{
+    position:relative;
+    padding-left:22px;
+    margin-bottom:9px;
+    font-size:15px;
+  }
+  li::before{
+    content:'';
+    position:absolute;left:2px;top:10px;
+    width:6px;height:6px;
+    background:var(--gold);
+    border-radius:1px;
+    transform:rotate(45deg);
+  }
+  li strong{color:var(--text)}
+
+  /* ---- cards / callouts ---- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+    margin:20px 0;
+  }
+  .warn{
+    border-left:3px solid var(--bear);
+    background:linear-gradient(90deg,rgba(242,116,107,.07),transparent 60%);
+    border-radius:0 12px 12px 0;
+    padding:16px 18px;
+    margin:20px 0;
+    font-size:14.5px;
+  }
+  .tip{
+    border-left:3px solid var(--gold);
+    background:linear-gradient(90deg,var(--gold-soft),transparent 60%);
+    border-radius:0 12px 12px 0;
+    padding:16px 18px;
+    margin:20px 0;
+    font-size:14.5px;
+  }
+  .label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:7px;
+  }
+  .warn .label{color:var(--bear)}
+  .tip .label{color:var(--gold)}
+
+  /* ---- chart figures ---- */
+  figure{margin:24px 0}
+  figure svg{
+    width:100%;height:auto;display:block;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  figcaption{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--muted);
+    margin-top:9px;
+    text-align:center;
+    letter-spacing:.02em;
+  }
+
+  /* ---- order types table ---- */
+  .rows{margin:20px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .row{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:4px;
+    padding:15px 16px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .row:last-child{border-bottom:none}
+  .row:nth-child(odd){background:var(--surface)}
+  .row .rt{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:500}
+  .row .rd{font-size:14px;color:var(--muted)}
+
+  /* ---- toggle candle ---- */
+  .toggle-wrap{display:flex;gap:8px;margin:16px 0}
+  .toggle-wrap button{
+    font-family:var(--mono);
+    font-size:12px;
+    background:var(--surface-2);
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .toggle-wrap button.on{color:#0D1014;font-weight:600}
+  .toggle-wrap button.on.bull-btn{background:var(--bull);border-color:var(--bull)}
+  .toggle-wrap button.on.bear-btn{background:var(--bear);border-color:var(--bear)}
+
+  /* ---- strategy tabs ---- */
+  .tabs{display:flex;gap:6px;margin:18px 0 0;flex-wrap:wrap}
+  .tabs button{
+    font-family:var(--mono);font-size:12px;
+    background:var(--surface);color:var(--muted);
+    border:1px solid var(--line);padding:8px 13px;
+    border-radius:8px;cursor:pointer;transition:.15s;
+  }
+  .tabs button.on{background:var(--gold);color:#0D1014;border-color:var(--gold);font-weight:600}
+  .tabpane{display:none;animation:fade .25s ease}
+  .tabpane.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .meta{
+    display:flex;gap:18px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:12px;
+    color:var(--muted);margin:14px 0;
+    padding:14px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  }
+  .meta span b{color:var(--gold);font-weight:500}
+
+  /* ---- calculator ---- */
+  .calc{
+    background:linear-gradient(160deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px;
+    margin:24px 0;
+  }
+  .calc h3{margin-top:0}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .field input{
+    background:var(--bg);
+    border:1px solid var(--line);
+    color:var(--text);
+    font-family:var(--mono);
+    font-size:15px;
+    padding:11px 12px;
+    border-radius:9px;
+    width:100%;
+  }
+  .field input:focus{outline:none;border-color:var(--gold)}
+  .out{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px 14px;
+  }
+  .out .o{display:flex;flex-direction:column;gap:3px}
+  .out .ol{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .out .ov{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--text)}
+  .out .ov.gold{color:var(--gold)}
+  .out .ov.bull{color:var(--bull)}
+  .out .ov.bear{color:var(--bear)}
+
+  /* ---- glossary ---- */
+  .gloss{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:20px 0}
+  .gloss div{padding:13px 16px;border-bottom:1px solid var(--line-soft);font-size:14px}
+  .gloss div:last-child{border-bottom:none}
+  .gloss div:nth-child(odd){background:var(--surface)}
+  .gloss b{font-family:var(--mono);color:var(--gold);font-size:13px;font-weight:500}
+
+  footer{
+    max-width:760px;margin:30px auto 0;padding:30px 20px;
+    border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);
+  }
+  footer .label{color:var(--gold)}
+
+  @media(min-width:560px){
+    .row{grid-template-columns:160px 1fr;gap:18px;align-items:baseline}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="tape" id="tape">
+    <span>BTC <span class="up">▲ 0.00</span></span>
+    <span>ETH <span class="down">▼ 0.00</span></span>
+    <span>SOL <span class="up">▲ 0.00</span></span>
+    <span>BNB <span class="up">▲ 0.00</span></span>
+  </div>
+  <div class="eyebrow">Terminal Vodič · v1.0</div>
+  <h1>Day Trading.<br><span class="thin">Od grafa do izvršenja.</span></h1>
+  <p>Kompletan praktični vodič: <strong>čitanje grafova (TA)</strong>, <strong>konkretne strategije</strong> i <strong>Binance sučelje s nalozima</strong>. Sve je vizualno i primjenjivo — uključujući kalkulator veličine pozicije koji ćeš stvarno koristiti.</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#sucelje" class="active">01 Sučelje</a>
+    <a href="#nalozi">02 Nalozi</a>
+    <a href="#svijece">03 Svijećnjaci</a>
+    <a href="#struktura">04 Struktura</a>
+    <a href="#indikatori">05 Indikatori</a>
+    <a href="#formacije">06 Formacije</a>
+    <a href="#strategije">07 Strategije</a>
+    <a href="#rizik">08 Rizik</a>
+    <a href="#plan">09 Plan</a>
+    <a href="#pojmovnik">10 Pojmovnik</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 01 SUČELJE ============ -->
+<section id="sucelje">
+  <span class="sec-num">01 — SUČELJE</span>
+  <h2>Binance, snalaženje u terminalu</h2>
+  <p class="lead">Bez razumijevanja sučelja ne možeš ništa. Kad otvoriš par za trgovanje (npr. <code>BTC/USDT</code>), ekran ima nekoliko fiksnih zona — iste su na desktopu i u appu, samo drugačije složene.</p>
+
+  <h3>Spot vs. Futures — odaberi prvo ovo</h3>
+  <ul>
+    <li><strong>Spot</strong> — kupuješ pravi coin i vlasnik si ga. Maksimalan gubitak = iznos koji si uložio. Ovdje počinješ <em>uvijek</em>.</li>
+    <li><strong>Futures</strong> — trgovanje s polugom (leverage). Ovdje većina ljudi izgori račun. Ostavi za kasnije i tek kad si profitabilan na spotu.</li>
+    <li><strong>Convert / Margin / Earn</strong> — preskačeš za sada. Nisu za aktivno trgovanje.</li>
+  </ul>
+
+  <h3>Pet zona ekrana</h3>
+  <div class="rows">
+    <div class="row"><span class="rt">Graf (chart)</span><span class="rd">Cijena kroz vrijeme. Srce posla — ovdje provodiš 90% vremena. Postavi timeframe i indikatore.</span></div>
+    <div class="row"><span class="rt">Order book</span><span class="rd">Lista aktivnih buy (bid, zeleno) i sell (ask, crveno) naloga. Pokazuje gdje je likvidnost i pritisak.</span></div>
+    <div class="row"><span class="rt">Trade panel</span><span class="rd">Tu unosiš nalog: Market / Limit / Stop. Količina, cijena, dugme Buy/Sell.</span></div>
+    <div class="row"><span class="rt">Open orders / Positions</span><span class="rd">Aktivni nalozi i otvorene pozicije. Ovdje pratiš i zatvaraš.</span></div>
+    <div class="row"><span class="rt">Trade history</span><span class="rd">Tvoje odrađene transakcije. Osnova za trading journal.</span></div>
+  </div>
+
+  <h3>Order book — kako čitati</h3>
+  <p>Gore su <strong style="color:var(--bear)">ask</strong> nalozi (ljudi koji prodaju), dolje <strong style="color:var(--bull)">bid</strong> (ljudi koji kupuju), u sredini je <em>spread</em> — razlika između najbolje ponude i potražnje. Veliki zid naloga na nekoj cijeni = jaka likvidnost na toj razini (često postaje support ili resistance).</p>
+
+  <div class="tip">
+    <span class="label">Praktično</span>
+    Prvo postavi graf: timeframe <code>15m</code> ili <code>1h</code> za učenje, dodaj <code>EMA 50</code>, <code>EMA 200</code>, <code>RSI</code> i <code>Volume</code>. To ti je 90% potrebnih alata. Sve ostalo je šum.
+  </div>
+
+  <div class="warn">
+    <span class="label">EU napomena</span>
+    Zbog MiCA roka 1.7.2026. ponuda i pristup nekim Binance proizvodima za EU korisnike se može mijenjati. Drži kapital koji ne tradeaš u vlastitom wallet-u, ne na exchangeu.
+  </div>
+</section>
+
+<!-- ============ 02 NALOZI ============ -->
+<section id="nalozi">
+  <span class="sec-num">02 — NALOZI</span>
+  <h2>Tipovi naloga</h2>
+  <p class="lead">Nalog je tvoja jedina poluga kontrole. Razlika između profesionalca i kockara je u tome koristi li stop-loss. Ovo moraš znati napamet.</p>
+
+  <div class="rows">
+    <div class="row"><span class="rt">MARKET</span><span class="rd">Izvršava se odmah po trenutnoj cijeni. Brzo, ali plaćaš spread i rizikuješ "slippage" na manjim coinima. Za ulaz/izlaz kad ti je brzina bitnija od cijene.</span></div>
+    <div class="row"><span class="rt">LIMIT</span><span class="rd">Postaviš točnu cijenu i čekaš da je tržište dotakne. Kontroliraš ulaz, ali se ne mora izvršiti. Glavni alat za planirane ulaze.</span></div>
+    <div class="row"><span class="rt">STOP-LOSS</span><span class="rd">Automatski izlaz kad cijena padne ispod tvoje granice. NAJVAŽNIJI nalog. Bez njega nemaš sustav, imaš nadu.</span></div>
+    <div class="row"><span class="rt">STOP-LIMIT</span><span class="rd">Aktivira se na stop cijeni, ali izvršava kao limit. Kontroliraš cijenu izvršenja, ali postoji rizik da prođe bez fill-a u brzom padu.</span></div>
+    <div class="row"><span class="rt">TAKE-PROFIT (TP)</span><span class="rd">Automatski izlaz u dobitku na zadanoj cijeni. Skida emocije iz jednadžbe.</span></div>
+    <div class="row"><span class="rt">OCO</span><span class="rd">"One-Cancels-Other" — postaviš TP i stop-loss istovremeno; kad se jedan ispuni, drugi se otkaže. Idealno: postaviš i odeš.</span></div>
+  </div>
+
+  <div class="tip">
+    <span class="label">Workflow svakog tradea</span>
+    Ulaz (Limit) → odmah postavi <strong>Stop-loss</strong> → postavi <strong>Take-profit</strong>. Najbolje preko <code>OCO</code> naloga. Nikad ne ulazi u poziciju bez da znaš gdje izlaziš ako kreneš krivo.
+  </div>
+</section>
+
+<!-- ============ 03 SVIJEĆNJACI ============ -->
+<section id="svijece">
+  <span class="sec-num">03 — TA · SVIJEĆNJACI</span>
+  <h2>Anatomija svijeće</h2>
+  <p class="lead">Svaka svijeća (candlestick) priča priču o jednom vremenskom periodu (1 min, 1 sat, 1 dan...). Pokazuje četiri stvari: otvaranje, zatvaranje, najviše i najnižu cijenu.</p>
+
+  <div class="toggle-wrap">
+    <button id="bullBtn" class="bull-btn on" onclick="setCandle('bull')">Bullish (rast)</button>
+    <button id="bearBtn" class="bear-btn" onclick="setCandle('bear')">Bearish (pad)</button>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 400 240" id="candleSvg" role="img" aria-label="Anatomija svijeće">
+      <!-- wick -->
+      <line id="cWick" x1="160" y1="30" x2="160" y2="210" stroke="#34C99A" stroke-width="2.5"/>
+      <!-- body -->
+      <rect id="cBody" x="138" y="80" width="44" height="90" rx="3" fill="#34C99A"/>
+      <!-- labels -->
+      <line x1="160" y1="30" x2="300" y2="30" stroke="#232C36" stroke-dasharray="3 3"/>
+      <text x="306" y="34" fill="#9AA4B0" font-family="JetBrains Mono" font-size="12">High (najviša)</text>
+      <line x1="160" y1="210" x2="300" y2="210" stroke="#232C36" stroke-dasharray="3 3"/>
+      <text x="306" y="214" fill="#9AA4B0" font-family="JetBrains Mono" font-size="12">Low (najniža)</text>
+      <line id="lTop" x1="182" y1="80" x2="300" y2="80" stroke="#232C36" stroke-dasharray="3 3"/>
+      <text id="tTop" x="306" y="84" fill="#9AA4B0" font-family="JetBrains Mono" font-size="12">Close</text>
+      <line id="lBot" x1="182" y1="170" x2="300" y2="170" stroke="#232C36" stroke-dasharray="3 3"/>
+      <text id="tBot" x="306" y="174" fill="#9AA4B0" font-family="JetBrains Mono" font-size="12">Open</text>
+    </svg>
+    <figcaption id="candleCap">Zelena svijeća: zatvaranje IZNAD otvaranja → kupci su pobijedili</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Tijelo (body)</strong> — razmak od otvaranja do zatvaranja. Veliko tijelo = jak momentum.</li>
+    <li><strong>Sjene/fitilji (wicks)</strong> — dosegnute, ali ne zadržane cijene. Dugi fitilj = odbijanje cijene na toj razini.</li>
+    <li><strong>Boja</strong> — zeleno = close iznad open (rast). Crveno = close ispod open (pad).</li>
+  </ul>
+
+  <h3>Ključne formacije svijeća</h3>
+  <ul>
+    <li><strong>Doji</strong> — sićušno tijelo, dugi fitilji s obje strane. Neodlučnost, često prethodi obratu.</li>
+    <li><strong>Hammer / Pin bar</strong> — malo tijelo gore, dugi donji fitilj. Odbijanje od dna → potencijalni obrat naviše.</li>
+    <li><strong>Engulfing</strong> — velika svijeća koja "proguta" prethodnu. Snažan signal promjene smjera.</li>
+  </ul>
+
+  <div class="warn">
+    <span class="label">Oprez</span>
+    Jedna svijeća nije signal. Uvijek je čitaš u <strong>kontekstu</strong> — gdje se nalazi (na supportu? na trendu?) i potvrđuje li je volumen. Izolirani uzorci su zamka za početnike.
+  </div>
+</section>
+
+<!-- ============ 04 STRUKTURA ============ -->
+<section id="struktura">
+  <span class="sec-num">04 — TA · STRUKTURA</span>
+  <h2>Trend, support i resistance</h2>
+  <p class="lead">Ovo je temelj cijele tehničke analize. Prije bilo kojeg indikatora, naučiš čitati strukturu tržišta golim okom.</p>
+
+  <h3>Tri stanja tržišta</h3>
+  <figure>
+    <svg viewBox="0 0 400 180" role="img" aria-label="Uptrend">
+      <polyline points="20,150 70,130 110,140 150,105 190,118 230,80 270,92 310,55 350,68 380,35"
+        fill="none" stroke="#34C99A" stroke-width="2.5"/>
+      <circle cx="70" cy="130" r="3" fill="#9AA4B0"/><circle cx="150" cy="105" r="3" fill="#9AA4B0"/>
+      <circle cx="230" cy="80" r="3" fill="#9AA4B0"/><circle cx="310" cy="55" r="3" fill="#9AA4B0"/>
+      <text x="20" y="25" fill="#34C99A" font-family="Space Grotesk" font-size="15" font-weight="600">UPTREND</text>
+      <text x="20" y="45" fill="#9AA4B0" font-family="JetBrains Mono" font-size="11">viši vrhovi + viša dna (HH/HL)</text>
+    </svg>
+    <figcaption>Uzlazni trend — trguješ u smjeru, kupuješ na povlačenjima</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Uptrend</strong> — niz viših vrhova i viših dna. <em>Smjer kupnje.</em></li>
+    <li><strong>Downtrend</strong> — niži vrhovi i niža dna. <em>Smjer prodaje / stajanja sa strane.</em></li>
+    <li><strong>Range (bočno)</strong> — cijena se kreće između dvije razine. Trgovaš odbijanja, ne breakout dok ne pukne.</li>
+  </ul>
+
+  <h3>Support &amp; Resistance</h3>
+  <figure>
+    <svg viewBox="0 0 400 200" role="img" aria-label="Support i resistance">
+      <line x1="20" y1="50" x2="380" y2="50" stroke="#F2746B" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="20" y="42" fill="#F2746B" font-family="JetBrains Mono" font-size="11">RESISTANCE (strop)</text>
+      <line x1="20" y1="155" x2="380" y2="155" stroke="#34C99A" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="20" y="175" fill="#34C99A" font-family="JetBrains Mono" font-size="11">SUPPORT (pod)</text>
+      <polyline points="40,155 70,90 100,150 140,60 175,150 215,70 255,150 300,58 340,120 375,52"
+        fill="none" stroke="#ECEAE3" stroke-width="2"/>
+    </svg>
+    <figcaption>Cijena se "odbija" između poda (support) i stropa (resistance)</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Support</strong> — razina gdje se javlja kupnja i zaustavlja pad (pod).</li>
+    <li><strong>Resistance</strong> — razina gdje se javlja prodaja i zaustavlja rast (strop).</li>
+    <li><strong>Role reversal</strong> — kad cijena <em>probije</em> resistance, on često postaje novi support (i obrnuto). Ključni koncept.</li>
+  </ul>
+
+  <div class="tip">
+    <span class="label">Kako crtati razine</span>
+    Otvori dnevni (<code>1D</code>) graf i nacrtaj horizontalne linije gdje se cijena više puta okrenula. Što je više dodira i što je viši timeframe — to je razina jača. To su tvoje "zone odluke".
+  </div>
+</section>
+
+<!-- ============ 05 INDIKATORI ============ -->
+<section id="indikatori">
+  <span class="sec-num">05 — TA · INDIKATORI</span>
+  <h2>Indikatori koji vrijede</h2>
+  <p class="lead">Indikatori su pomoć, ne proročište. Koristi 2–3 koja se nadopunjuju — jedan za trend, jedan za momentum, volumen za potvrdu. Pretrpavanje grafa s 8 indikatora = paraliza.</p>
+
+  <h3>Moving Averages (MA / EMA)</h3>
+  <p>Izglađuju cijenu i pokazuju smjer trenda. <strong>EMA</strong> reagira brže od obične <strong>MA</strong> jer daje veću težinu novijim cijenama.</p>
+  <ul>
+    <li>Cijena <em>iznad</em> EMA 200 = bikovski bias; ispod = medvjeđi.</li>
+    <li><strong>Golden cross</strong> — EMA 50 prelazi iznad EMA 200 → dugoročno bikovski signal.</li>
+    <li><strong>Death cross</strong> — EMA 50 pada ispod EMA 200 → medvjeđi.</li>
+    <li>EMA 20/50 često služe kao dinamični support u trendu — tu tražiš ulaz na povlačenju.</li>
+  </ul>
+
+  <h3>RSI (Relative Strength Index)</h3>
+  <p>Mjeri momentum na skali 0–100. <code>&gt;70</code> = pregrijano (overbought), <code>&lt;30</code> = preprodano (oversold). Ali pravi novac je u <strong>divergenciji</strong>:</p>
+  <ul>
+    <li><strong>Bearish divergencija</strong> — cijena radi viši vrh, RSI niži vrh → momentum slabi, mogući pad.</li>
+    <li><strong>Bullish divergencija</strong> — cijena niže dno, RSI više dno → mogući obrat naviše.</li>
+  </ul>
+
+  <h3>MACD</h3>
+  <p>Pokazuje promjenu momentuma. Kad MACD linija prijeđe iznad signalne → bikovski moment; ispod → medvjeđi. Histogram pokazuje snagu. Najjači je u <strong>trendnom</strong> tržištu, slab u rangeu.</p>
+
+  <h3>Volumen</h3>
+  <p><strong>Volumen je potvrda.</strong> Pravi breakout ide s rastom volumena. Ako cijena probije razinu uz mali volumen — vjerojatno je lažni proboj (fakeout).</p>
+
+  <h3>Bollinger Bands</h3>
+  <p>Pojasevi oko cijene koji se šire i skupljaju s volatilnošću. <strong>Squeeze</strong> (uski pojasevi) = niska volatilnost koja često prethodi velikom pomaku. Dodir gornjeg/donjeg pojasa nije sam po sebi signal za prodaju/kupnju.</p>
+
+  <div class="warn">
+    <span class="label">Najčešća greška</span>
+    Indikatori <strong>kasne</strong> jer se računaju iz prošlih cijena. Cijena (price action) i struktura su primarni — indikatori samo potvrđuju ono što već vidiš na grafu.
+  </div>
+</section>
+
+<!-- ============ 06 FORMACIJE ============ -->
+<section id="formacije">
+  <span class="sec-num">06 — TA · FORMACIJE</span>
+  <h2>Chart formacije</h2>
+  <p class="lead">Formacije su ponavljajući obrasci u kojima se vidi psihologija mase. Ne rade uvijek — ali daju ti plan: gdje ulaz, gdje stop, gdje meta.</p>
+
+  <h3>Obrat trenda</h3>
+  <figure>
+    <svg viewBox="0 0 400 180" role="img" aria-label="Double top">
+      <polyline points="20,140 70,70 110,55 150,95 190,55 230,110 280,90 340,150 380,160"
+        fill="none" stroke="#ECEAE3" stroke-width="2"/>
+      <circle cx="110" cy="55" r="4" fill="#F2746B"/><circle cx="190" cy="55" r="4" fill="#F2746B"/>
+      <line x1="100" y1="95" x2="240" y2="95" stroke="#F2746B" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="20" y="25" fill="#F2746B" font-family="Space Grotesk" font-size="14" font-weight="600">DOUBLE TOP (M)</text>
+      <text x="244" y="99" fill="#9AA4B0" font-family="JetBrains Mono" font-size="10">neckline</text>
+    </svg>
+    <figcaption>Dvostruki vrh — proboj "necklinea" naniže potvrđuje obrat</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Double top (M)</strong> / <strong>Double bottom (W)</strong> — dva vrha/dna na sličnoj razini → obrat trenda.</li>
+    <li><strong>Head &amp; Shoulders</strong> — tri vrha, srednji najviši. Klasičan obrat naviše→naniže (i obrnuto, "inverse").</li>
+  </ul>
+
+  <h3>Nastavak / konsolidacija</h3>
+  <figure>
+    <svg viewBox="0 0 400 180" role="img" aria-label="Ascending triangle">
+      <line x1="40" y1="50" x2="330" y2="50" stroke="#F2746B" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <line x1="40" y1="150" x2="330" y2="65" stroke="#34C99A" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <polyline points="40,145 80,55 120,120 160,53 200,95 240,52 280,75 320,52 360,30 380,22"
+        fill="none" stroke="#ECEAE3" stroke-width="2"/>
+      <text x="40" y="30" fill="#34C99A" font-family="Space Grotesk" font-size="14" font-weight="600">ASCENDING TRIANGLE</text>
+    </svg>
+    <figcaption>Uzlazni trokut — rastuća dna pritišću ravan strop, proboj naviše vjerojatan</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Trokuti</strong> (ascending / descending / symmetrical) — cijena se steže, slijedi proboj u smjeru pritiska.</li>
+    <li><strong>Flag / Pennant</strong> — kratka konsolidacija nakon naglog pomaka, obično nastavak trenda.</li>
+  </ul>
+
+  <div class="tip">
+    <span class="label">Kako trgovati formaciju</span>
+    Čekaj <strong>proboj uz volumen</strong> (ne nagađaj unaprijed). Stop ide tik iza formacije. Meta (target) je obično visina formacije projicirana od točke proboja. Tako uvijek znaš svoj R:R prije ulaza.
+  </div>
+</section>
+
+<!-- ============ 07 STRATEGIJE ============ -->
+<section id="strategije">
+  <span class="sec-num">07 — STRATEGIJE</span>
+  <h2>Konkretne strategije</h2>
+  <p class="lead">Ne trebaš ih sve. Odaberi <em>jednu</em>, odradi 50+ tradeova po istim pravilima i tek onda procijeni. Skakanje sa strategije na strategiju je razlog #1 zašto ljudi gube.</p>
+
+  <div class="tabs">
+    <button class="on" onclick="setTab(0)">Trend-following</button>
+    <button onclick="setTab(1)">Breakout</button>
+    <button onclick="setTab(2)">Range</button>
+    <button onclick="setTab(3)">Scalp vs Swing</button>
+  </div>
+
+  <div class="tabpane on" data-pane="0">
+    <h3>Trend-following (pullback)</h3>
+    <p>Najprijateljskija za početnike. Trguješ u smjeru postojećeg trenda i ulaziš na <strong>povlačenju</strong> nazad prema EMA 20/50 ili supportu — ne juriš za cijenom.</p>
+    <ul>
+      <li><strong>Setup:</strong> jasan uptrend (cijena iznad EMA 200, niz HH/HL).</li>
+      <li><strong>Ulaz:</strong> povlačenje na EMA 20/50 ili prethodni support + potvrda (npr. bullish svijeća / RSI se odbija od ~40).</li>
+      <li><strong>Stop:</strong> ispod zadnjeg višeg dna (HL).</li>
+      <li><strong>Meta:</strong> prethodni vrh ili dalje, minimalno R:R 1:2.</li>
+    </ul>
+    <div class="meta"><span>Timeframe: <b>1h–4h</b></span><span>Trajanje: <b>sati–dani</b></span><span>Težina: <b>★★☆☆☆</b></span></div>
+  </div>
+
+  <div class="tabpane" data-pane="1">
+    <h3>Breakout</h3>
+    <p>Ulaziš kad cijena probije ključnu razinu (resistance, vrh formacije) <strong>uz rast volumena</strong>. Snaga: hvataš početak velikog pomaka. Rizik: lažni proboji (fakeouts).</p>
+    <ul>
+      <li><strong>Setup:</strong> jasna horizontalna razina ili stezanje (trokut, range).</li>
+      <li><strong>Ulaz:</strong> zatvaranje svijeće iznad razine + volumen iznad prosjeka. (Bolje čekati retest razine nego juriti prvi proboj.)</li>
+      <li><strong>Stop:</strong> ispod probijene razine (sad bi trebala biti support).</li>
+      <li><strong>Meta:</strong> projekcija visine formacije / sljedeća resistance.</li>
+    </ul>
+    <div class="meta"><span>Timeframe: <b>15m–4h</b></span><span>Trajanje: <b>sati</b></span><span>Težina: <b>★★★☆☆</b></span></div>
+  </div>
+
+  <div class="tabpane" data-pane="2">
+    <h3>Range trading (mean reversion)</h3>
+    <p>Kad tržište ide bočno između jasnog support i resistance — kupuješ na podu, prodaješ na stropu. Funkcionira <strong>samo</strong> dok range traje.</p>
+    <ul>
+      <li><strong>Setup:</strong> najmanje 2–3 jasna dodira poda i stropa, nema trenda.</li>
+      <li><strong>Ulaz:</strong> blizu supporta uz potvrdu odbijanja (pin bar, RSI &lt;30).</li>
+      <li><strong>Stop:</strong> usko ispod supporta — ako pukne, range je gotov.</li>
+      <li><strong>Meta:</strong> suprotna strana rangea (resistance).</li>
+    </ul>
+    <div class="meta"><span>Timeframe: <b>15m–1h</b></span><span>Trajanje: <b>sati</b></span><span>Težina: <b>★★★☆☆</b></span></div>
+  </div>
+
+  <div class="tabpane" data-pane="3">
+    <h3>Scalping vs. Swing — koji stil?</h3>
+    <p><strong>Scalping</strong> — desetci malih tradeova dnevno na <code>1m–5m</code>, sekunde do minute držanja. Traži punu fokusiranost, brze reflekse i — kritično — <em>fee-evi te jedu</em> jer trguješ često. Vrlo stresno, nije za početak.</p>
+    <p><strong>Swing</strong> — par tradeova tjedno na <code>4h–1D</code>, držiš dane. Širi stopovi, manje buke, mnogo realnije uz posao. <strong>Preporuka za tebe za start.</strong></p>
+    <div class="meta"><span>Scalp fee-osjetljivost: <b>visoka</b></span><span>Swing fee-osjetljivost: <b>niska</b></span><span>Start sa: <b>Swing</b></span></div>
+  </div>
+
+  <div class="tip">
+    <span class="label">Backtest pravilo</span>
+    Prije pravog novca: prođi unatrag kroz 30–50 povijesnih primjera svoje strategije na grafu i zabilježi bi li bila profitabilna. Zatim paper/mali iznosi. Tek onda skaliraš.
+  </div>
+</section>
+
+<!-- ============ 08 RIZIK ============ -->
+<section id="rizik">
+  <span class="sec-num">08 — RIZIK</span>
+  <h2>Risk management — 80% igre</h2>
+  <p class="lead">Ovo je dio koji odvaja preživjele od izgorjelih računa. Možeš biti u pravu samo 40% vremena i još uvijek zarađivati — ako ti je R:R i sizing ispravan. Možeš pogađati 70% i bankrotirati — ako ne kontroliraš rizik.</p>
+
+  <ul>
+    <li><strong>1–2% pravilo</strong> — na jednom tradeu ne riskiraš više od 1–2% ukupnog kapitala. Tako te niz gubitaša ne ubije.</li>
+    <li><strong>R:R minimum 1:2</strong> — riskiraš 1 da dobiješ 2. Matematika tada radi za tebe.</li>
+    <li><strong>Position sizing</strong> — veličinu pozicije računaš <em>unatrag</em> od stop-lossa, ne od osjećaja koliko "želiš" uložiti.</li>
+    <li><strong>Dnevni limit</strong> — izgubiš X% u danu → gasiš platformu. Sprječava revenge trading.</li>
+    <li><strong>Bez poluge na startu</strong> — poluga ne čini te boljim, samo ubrzava ishod.</li>
+  </ul>
+
+  <div class="calc">
+    <h3>Kalkulator veličine pozicije</h3>
+    <p class="lead" style="margin-bottom:0">Unesi brojke — dobiješ točno koliko smiješ kupiti da rizik bude pod kontrolom.</p>
+    <div class="calc-grid">
+      <div class="field"><label>Kapital (€)</label><input id="cAccount" type="number" value="1000" inputmode="decimal"></div>
+      <div class="field"><label>Rizik po tradeu (%)</label><input id="cRisk" type="number" value="1" inputmode="decimal"></div>
+      <div class="field"><label>Ulazna cijena</label><input id="cEntry" type="number" value="100" inputmode="decimal"></div>
+      <div class="field"><label>Stop-loss cijena</label><input id="cStop" type="number" value="95" inputmode="decimal"></div>
+      <div class="field"><label>R:R cilj</label><input id="cRR" type="number" value="2" inputmode="decimal"></div>
+      <div class="field"><label>Smjer</label><input id="cDir" value="auto" readonly style="color:var(--muted)"></div>
+    </div>
+    <div class="out">
+      <div class="o"><span class="ol">Rizik (€)</span><span class="ov bear" id="oRisk">—</span></div>
+      <div class="o"><span class="ol">Veličina pozicije</span><span class="ov gold" id="oUnits">—</span></div>
+      <div class="o"><span class="ol">Vrijednost pozicije (€)</span><span class="ov" id="oValue">—</span></div>
+      <div class="o"><span class="ol">Take-profit cijena</span><span class="ov bull" id="oTP">—</span></div>
+      <div class="o"><span class="ol">Potencijalni dobitak (€)</span><span class="ov bull" id="oGain">—</span></div>
+      <div class="o"><span class="ol">Udaljenost stopa</span><span class="ov" id="oDist">—</span></div>
+    </div>
+  </div>
+
+  <div class="warn">
+    <span class="label">Realnost</span>
+    70–90% retail day tradera dugoročno gubi. Razlika u odnosu na pump.fun lutriju je što ovdje <strong>imaš alat za kontrolu rizika</strong> — ali većina ga ne koristi. Računaj prvih mjeseci kao školarinu i ne ulaži novac koji ne smiješ izgubiti.
+  </div>
+</section>
+
+<!-- ============ 09 PLAN ============ -->
+<section id="plan">
+  <span class="sec-num">09 — PLAN</span>
+  <h2>Tvoj redoslijed učenja</h2>
+  <p class="lead">Konkretni koraci, redom. Ne preskači — svaki gradi na prethodnom.</p>
+  <ul>
+    <li><strong>1. Sučelje</strong> — otvori Binance, postavi graf (EMA 50/200, RSI, Volume), nauči gdje je order book i trade panel.</li>
+    <li><strong>2. Demo / mikro</strong> — trguj mikro-iznosima ili paper, samo da uhvatiš mehaniku naloga (Limit, Stop, OCO).</li>
+    <li><strong>3. Čitanje grafa</strong> — vježbaj prepoznavanje trenda, supporta/resistancea i osnovnih svijeća.</li>
+    <li><strong>4. Jedna strategija</strong> — odaberi (preporuka: trend-following ili swing), zapiši točna pravila ulaza/stopa/mete.</li>
+    <li><strong>5. Backtest</strong> — prođi 30–50 primjera na povijesti, evidentiraj rezultate.</li>
+    <li><strong>6. Trading journal</strong> — svaki trade: zašto ulaz, gdje stop, ishod, lekcija. Ovo te čini boljim brže od bilo čega.</li>
+    <li><strong>7. Skaliranje</strong> — tek kad si konzistentno profitabilan više tjedana, postupno povećavaš iznose.</li>
+  </ul>
+
+  <div class="tip">
+    <span class="label">Checklist prije svakog tradea</span>
+    Koji je trend? · Gdje su S/R razine? · Što je moj ulaz, stop, meta? · Je li R:R ≥ 1:2? · Riskiram li ≤ 2%? · Imam li stvarni razlog ili samo FOMO? — Ako bilo koji odgovor zapne, <strong>ne ulaziš.</strong>
+  </div>
+</section>
+
+<!-- ============ 10 POJMOVNIK ============ -->
+<section id="pojmovnik">
+  <span class="sec-num">10 — POJMOVNIK</span>
+  <h2>Pojmovnik</h2>
+  <div class="gloss">
+    <div><b>Spread</b> — razlika između najbolje kupovne (bid) i prodajne (ask) cijene.</div>
+    <div><b>Slippage</b> — razlika između očekivane i stvarne cijene izvršenja, veća na manjim coinima.</div>
+    <div><b>Liquidity</b> — koliko lako možeš ući/izaći bez pomicanja cijene.</div>
+    <div><b>Long / Short</b> — kladiš se na rast (long) ili pad (short) cijene.</div>
+    <div><b>R:R</b> — risk-to-reward; odnos koliko riskiraš naspram koliko ciljaš zaraditi.</div>
+    <div><b>Leverage</b> — poluga; trguješ većim iznosom nego što imaš (i rizik raste proporcionalno).</div>
+    <div><b>Liquidation</b> — prisilno zatvaranje pozicije s polugom kad gubitak pojede maržu.</div>
+    <div><b>HH / HL</b> — higher high / higher low; obilježja uzlaznog trenda.</div>
+    <div><b>Breakout / Fakeout</b> — proboj razine / lažni proboj koji se brzo vrati.</div>
+    <div><b>Divergencija</b> — neslaganje cijene i indikatora (npr. RSI); znak slabljenja momentuma.</div>
+    <div><b>FOMO</b> — fear of missing out; emocionalni ulaz bez plana — glavni izvor gubitaka.</div>
+    <div><b>OCO</b> — one-cancels-other; spaja TP i stop-loss u jedan nalog.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="label" style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:10px">Napomena</span>
+  Ovo je edukativni materijal o tome kako trgovanje funkcionira — nije financijski savjet ni preporuka za ulaganje. Kripto i day trading nose visok rizik gubitka cijelog uloženog kapitala. Trguj samo onim što si spreman izgubiti.
+</footer>
+
+<script>
+  // ---- candle toggle ----
+  function setCandle(type){
+    const wick=document.getElementById('cWick');
+    const body=document.getElementById('cBody');
+    const cap=document.getElementById('candleCap');
+    const tTop=document.getElementById('tTop');
+    const tBot=document.getElementById('tBot');
+    const bullBtn=document.getElementById('bullBtn');
+    const bearBtn=document.getElementById('bearBtn');
+    if(type==='bull'){
+      const c='#34C99A';
+      wick.setAttribute('stroke',c); body.setAttribute('fill',c);
+      tTop.textContent='Close'; tBot.textContent='Open';
+      cap.textContent='Zelena svijeća: zatvaranje IZNAD otvaranja → kupci su pobijedili';
+      bullBtn.classList.add('on'); bearBtn.classList.remove('on');
+    }else{
+      const c='#F2746B';
+      wick.setAttribute('stroke',c); body.setAttribute('fill',c);
+      tTop.textContent='Open'; tBot.textContent='Close';
+      cap.textContent='Crvena svijeća: zatvaranje ISPOD otvaranja → prodavači su pobijedili';
+      bearBtn.classList.add('on'); bullBtn.classList.remove('on');
+    }
+  }
+
+  // ---- strategy tabs ----
+  function setTab(i){
+    document.querySelectorAll('.tabs button').forEach((b,idx)=>b.classList.toggle('on',idx===i));
+    document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('on',+p.dataset.pane===i));
+  }
+
+  // ---- calculator ----
+  const ids=['cAccount','cRisk','cEntry','cStop','cRR'];
+  function fmt(n,d){return isFinite(n)?n.toLocaleString('hr-HR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';}
+  function calc(){
+    const acc=parseFloat(document.getElementById('cAccount').value);
+    const risk=parseFloat(document.getElementById('cRisk').value);
+    const entry=parseFloat(document.getElementById('cEntry').value);
+    const stop=parseFloat(document.getElementById('cStop').value);
+    const rr=parseFloat(document.getElementById('cRR').value);
+    const dirEl=document.getElementById('cDir');
+    if([acc,risk,entry,stop,rr].some(v=>!isFinite(v))||entry===stop){
+      ['oRisk','oUnits','oValue','oTP','oGain','oDist'].forEach(id=>document.getElementById(id).textContent='—');
+      dirEl.value='—'; return;
+    }
+    const isLong=entry>stop;
+    dirEl.value=isLong?'LONG (rast)':'SHORT (pad)';
+    const riskAmt=acc*(risk/100);
+    const dist=Math.abs(entry-stop);
+    const units=riskAmt/dist;
+    const posValue=units*entry;
+    const tp=isLong?entry+dist*rr:entry-dist*rr;
+    const gain=riskAmt*rr;
+    const distPct=dist/entry*100;
+    document.getElementById('oRisk').textContent='€ '+fmt(riskAmt,2);
+    document.getElementById('oUnits').textContent=fmt(units,4);
+    document.getElementById('oValue').textContent='€ '+fmt(posValue,2);
+    document.getElementById('oTP').textContent=fmt(tp,2);
+    document.getElementById('oGain').textContent='€ '+fmt(gain,2);
+    document.getElementById('oDist').textContent=fmt(distPct,2)+' %';
+  }
+  ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));
+  document.getElementById('cRR').addEventListener('input',calc);
+  calc();
+
+  // ---- scroll spy ----
+  const links=[...document.querySelectorAll('nav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        const id='#'+e.target.id;
+        links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
+        const act=document.querySelector('nav a.active');
+        if(act)act.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>s&&spy.observe(s));
+
+  // ---- subtle ticker animation ----
+  const tape=document.getElementById('tape');
+  const coins=[['BTC',1],['ETH',-1],['SOL',1],['BNB',1]];
+  function tick(){
+    tape.querySelectorAll('span > span').forEach((el,i)=>{
+      const up=Math.random()>0.45;
+      const v=(Math.random()*2.4).toFixed(2);
+      el.className=up?'up':'down';
+      el.textContent=(up?'▲ ':'▼ ')+v;
+    });
+  }
+  tick(); setInterval(tick,2200);
+</script>
+</body>
+</html>
